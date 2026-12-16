@@ -122,8 +122,12 @@ public void iOSScrollToElement() {
 		  driver.executeScript("mobile:scroll", scrollObject);
 	  }
 ``` 
-### Android ScrollAnd Swipe 
-<img width="891" height="275" alt="image" src="https://github.com/user-attachments/assets/f5784b69-98cf-4c94-8e10-f81787a7ce99" />
+### Android ScrollAnd Swipe ,Gesture
+<img width="815" height="407" alt="image" src="https://github.com/user-attachments/assets/40334fa9-7478-4491-a08e-323817293af7" />
+</br>
+"Earlier we used the TouchAction class in Appium for tap, swipe, long press and other gestures. In modern Appium Java Client, the legacy TouchAction API has been removed. We use Selenium's W3C Actions API with PointerInput and Sequence, or Appium's platform-specific mobile gesture commands through executeScript."
+
+
 
 Switch apps
 ```
