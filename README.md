@@ -4,17 +4,18 @@ Appium-selenium 3.0 API for Mobile Automation Testing
 ![appium](https://user-images.githubusercontent.com/24494133/42090141-d006b1c2-7bbd-11e8-9647-b751c9f7c986.png)
 
 ### LATEST VERSION
-appium java client 10.0.0- Aug 13, 2025 </br>
-selenium-4.41.0  feb 20, 2026 </br>
-appium gui desktop-1.22.3 deprciated appium 3  </br> 
-Xcode -16.3 September 16, 2024 </br>
-latest version of iOS - iOS 26.3 feb 11 2026 </br>
-latest mac Version </br>
-macOS 26 Tahoe September 16, 2025 </br>
-macOS 15 Sequoia </br>
+Java + Mobile Automation Stack
+- Java: 17 or 21 (depending on project)
+- Selenium: 4.54.0
+- Appium Java Client: 11.1.0
+- Appium Server: 4.1.0
+- Appium Inspector: Latest separate release
+- Xcode: 27.3
+- iOS: 27.3
+- macOS: 27.3 Golden Gate
 
-Android 16 feb, 2025..</br>
-Android 14 is the most recent version of Android. It was released on October 4, 2023 </br>
+Android 17 JUNE, 2026..</br>
+
 
 
 Yes, during migration from Appium 1.x to 2.x, TouchAction was deprecated and replaced by W3C Actions API. The findElementBy* methods were removed and we had to use standard By locators. JSON Wire Protocol support was dropped, enforcing strict W3C compliance. Also, drivers are no longer bundled and must be installed separately.
