@@ -109,25 +109,23 @@ DesiredCapabilities caps = new DesiredCapabilities();
         URL url = new URL("http://localhost:4723/wd/hub");
         IOSDriver<IOSElement> driver = new IOSDriver<>(url, caps);
 ``` 
-```
-public void iOSScrollToElement() {
-		  RemoteWebElement element = (RemoteWebElement)driver.findElement(By.name("test-ADD TO CART"));
-		  String elementID = element.getId();
-		  HashMap<String, String> scrollObject = new HashMap<String, String>();
-		  scrollObject.put("element", elementID);
-//		  scrollObject.put("direction", "down");
-//		  scrollObject.put("predicateString", "label == 'ADD TO CART'");
-//		  scrollObject.put("name", "test-ADD TO CART");
-		  scrollObject.put("toVisible", "sdfnjksdnfkld");
-		  driver.executeScript("mobile:scroll", scrollObject);
-	  }
-``` 
+
 ### Android ScrollAnd Swipe ,Gesture
 <img width="815" height="407" alt="image" src="https://github.com/user-attachments/assets/40334fa9-7478-4491-a08e-323817293af7" />
 </br>
-"Earlier we used the TouchAction class in Appium for tap, swipe, long press and other gestures. In modern Appium Java Client, the legacy TouchAction API has been removed. We use Selenium's W3C Actions API with PointerInput and Sequence, or Appium's platform-specific mobile gesture commands through executeScript."
+Earlier we used the TouchAction class in Appium for tap, swipe, long press and other gestures. In modern Appium Java Client, the legacy TouchAction API has been removed. We use Selenium's W3C Actions API with PointerInput and Sequence, or Appium's platform-specific mobile gesture commands through executeScript.
 
+```
+Map<String, Object> params = new HashMap<>();
+params.put("left", 100);
+params.put("top", 300);
+params.put("width", 800);
+params.put("height", 1200);
+params.put("direction", "up");
+params.put("percent", 0.75);
 
+driver.executeScript("mobile: swipeGesture", params);
+```
 
 Switch apps
 ```
