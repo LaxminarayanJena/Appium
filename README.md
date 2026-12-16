@@ -122,41 +122,9 @@ public void iOSScrollToElement() {
 		  driver.executeScript("mobile:scroll", scrollObject);
 	  }
 ``` 
-### Android ScrollAnd Swipe using touch action
-``` 
-   public static void androidScroll1() {
-		Dimension dim = driver.manage().window().getSize();
-		int x = dim.getWidth() / 2;
-		int startY = (int) (dim.getHeight() * 0.2);
-		int endY = (int) (dim.getHeight() * 0.8);
-		//downward scroll
-		TouchAction t = new TouchAction(driver);
-		t.press(PointOption.point(x, startY)).moveTo(PointOption.point(x, endY)).release().perform();
-}
------------------------------------------------------------
+### Android ScrollAnd Swipe 
+<img width="891" height="275" alt="image" src="https://github.com/user-attachments/assets/f5784b69-98cf-4c94-8e10-f81787a7ce99" />
 
-// Locate the start and end elements for the swipe
-        MobileElement startElement = driver.findElementById("start_element_id");
-        MobileElement endElement = driver.findElementById("end_element_id");
-
-        // Perform the swipe action
-        TouchAction touchAction = new TouchAction(driver);
-        touchAction.press(ElementOption.element(startElement))
-                   .waitAction(WaitOptions.waitOptions(Duration.ofMillis(1000)))
-                   .moveTo(ElementOption.element(endElement))
-                   .release()
-                   .perform();
-
------------------------------------------------------------
-
-public static void scrollUsingText(String visibleText) {
-		((FindsByAndroidUIAutomator<MobileElement>) driver).findElementByAndroidUIAutomator(
-				"new UiScrollable(new UiSelector().scrollable(true).instance(0)).scrollIntoView(new UiSelector().textContains(\""
-						+ visibleText + "\").instance(0))");
-	}
-
-	}
-```
 Switch apps
 ```
  driver.startActivity(new Activity(settingsAppPackageName, settingsAppActivityName));
