@@ -334,3 +334,109 @@ Verify that date, time, and number formats are displayed correctly based on the 
 
 ###  Accessibility Testing: Ensuring that mobile applications are accessible to users with disabilities is important but can be challenging to automate.
 ```
+### LATEST ANDROID
+```
+import java.net.URL;
+
+import org.openqa.selenium.WebElement;
+
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.android.options.UiAutomator2Options;
+
+public class AndroidTest {
+
+    public static void main(String[] args) throws Exception {
+
+        // Configure Android capabilities
+        UiAutomator2Options options = new UiAutomator2Options();
+
+        options.setPlatformName("Android");
+        options.setAutomationName("UiAutomator2");
+        options.setDeviceName("Android Emulator");
+        options.setUdid("YOUR_DEVICE_UDID");
+
+        // Application details
+        options.setAppPackage("com.example.app");
+        options.setAppActivity(".MainActivity");
+
+        // Initialize Android driver
+        URL url = new URL("http://127.0.0.1:4723");
+
+        AndroidDriver driver = new AndroidDriver(url, options);
+
+        try {
+
+            System.out.println("Android app launched");
+
+            // Locate Login button
+            WebElement loginButton = driver.findElement(
+                AppiumBy.accessibilityId("login_button")
+            );
+
+            // Click Login button
+            loginButton.click();
+
+            System.out.println("Login button clicked");
+
+        } finally {
+
+            driver.quit();
+        }
+    }
+} </br>
+```
+### LATEST IOS
+```
+import java.net.URL;
+
+import org.openqa.selenium.WebElement;
+
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.ios.IOSDriver;
+import io.appium.java_client.ios.options.XCUITestOptions;
+
+public class IOSTest {
+
+    public static void main(String[] args) throws Exception {
+
+        // Configure iOS capabilities
+        XCUITestOptions options = new XCUITestOptions();
+
+        options.setPlatformName("iOS");
+        options.setAutomationName("XCUITest");
+        options.setDeviceName("iPhone 16");
+        options.setPlatformVersion("18.0");
+
+        // Application details
+        options.setApp("/path/to/your/MyApp.app");
+
+        // For an already installed application, use instead:
+        // options.setBundleId("com.example.app");
+
+        // Initialize iOS driver
+        URL url = new URL("http://127.0.0.1:4723");
+
+        IOSDriver driver = new IOSDriver(url, options);
+
+        try {
+
+            System.out.println("iOS app launched");
+
+            // Locate Login button
+            WebElement loginButton = driver.findElement(
+                AppiumBy.accessibilityId("login_button")
+            );
+
+            // Click Login button
+            loginButton.click();
+
+            System.out.println("Login button clicked");
+
+        } finally {
+
+            driver.quit();
+        }
+    }
+}
+```
